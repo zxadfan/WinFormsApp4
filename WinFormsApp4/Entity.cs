@@ -6,5 +6,9 @@ namespace WinFormsApp4
 {
     public abstract class Entity
     {
+        public int row;
+        public int column;
+
+
     }
 }
