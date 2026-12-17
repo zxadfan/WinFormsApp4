@@ -47,7 +47,7 @@ namespace WinFormsApp4
 
 
 
-        void Heal()
+        public void Heal()
         {
             this.energy = this.energy_max;
         }
@@ -65,7 +65,7 @@ namespace WinFormsApp4
             }
         }
 
-        void Lose_Energy(int damage)
+        public void Lose_Energy(int damage)
         {
             this.energy -= damage;
             if(this.energy <= 0)
