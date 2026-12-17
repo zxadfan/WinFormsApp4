@@ -1,11 +1,13 @@
 ﻿namespace WinFormsApp4
 {
-    partial class Form1
+    public partial class Form1 : Form
     {
         /// <summary>
         ///  Required designer variable.
         /// </summary>
         private System.ComponentModel.IContainer components = null;
+
+        private const int TileSize = 48;
 
         /// <summary>
         ///  Clean up any resources being used.
