@@ -10,10 +10,11 @@ namespace WinFormsApp4
         public int row;
         public int column;
 
+        
 
         public abstract void Draw(Graphics g, int size);
 
-        public Rectangle Tile(int size) => new Rectangle(column * size, row * size, size, size);
+        public Rectangle Tile(int size) => new Rectangle(this.column * size, this.row * size, size, size);
 
     }
 }

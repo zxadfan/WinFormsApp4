@@ -7,7 +7,7 @@
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        private const int TileSize = 48;
+        
 
         /// <summary>
         ///  Clean up any resources being used.

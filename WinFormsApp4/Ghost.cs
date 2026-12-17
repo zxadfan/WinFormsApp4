@@ -8,9 +8,11 @@ namespace WinFormsApp4
 {
     public class Ghost : Entity
     {
-
-
-
+        public Ghost(int row, int col)
+        {
+            this.row = row;
+            this.column = col;
+        }
 
         public void hide()
         {
