@@ -14,6 +14,7 @@ namespace WinFormsApp4
         private bool use_diamonds;
         private Direction current_Direction;
         private IState state;
+        private Maze maze;
 
         public Player(int row, int column)
         {
@@ -26,6 +27,7 @@ namespace WinFormsApp4
             this.use_diamonds = false;
             this.current_Direction = Direction.NONE;
             this.state = Normal_State.Instance;
+            this.maze = Maze.Instance;
         }
 
         public int Energy { get => energy; set => energy = value; }
@@ -48,6 +50,29 @@ namespace WinFormsApp4
         void heal()
         {
             this.energy = this.energy_max;
+        }
+
+        void Lose_Life()
+        {
+            this.lives--;
+            if(this.lives <= 0)
+            {
+                maze.GameOver();
+            }
+            else
+            {
+                heal();
+            }
+        }
+
+        void Lose_Energy(int damage)
+        {
+            this.energy -= damage;
+            if(this.energy <= 0)
+            {
+                Lose_Life();
+            }
+
         }
 
 
