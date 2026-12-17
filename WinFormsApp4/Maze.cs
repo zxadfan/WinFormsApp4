@@ -22,5 +22,11 @@ namespace WinFormsApp4
 
         }
 
+        public void RemoveEntity(int row, int column)
+        {
+
+        }
+
+
     }
 }

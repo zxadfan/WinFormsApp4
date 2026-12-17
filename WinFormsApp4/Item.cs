@@ -4,8 +4,10 @@ using System.Text;
 
 namespace WinFormsApp4
 {
-    public class Items : Entity
+    public class Item : Entity
     {
+
+        public ItemType type;
 
     }
 }

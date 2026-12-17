@@ -47,7 +47,7 @@ namespace WinFormsApp4
 
 
 
-        void heal()
+        void Heal()
         {
             this.energy = this.energy_max;
         }
@@ -61,7 +61,7 @@ namespace WinFormsApp4
             }
             else
             {
-                heal();
+                Heal();
             }
         }
 
@@ -73,6 +73,22 @@ namespace WinFormsApp4
                 Lose_Life();
             }
 
+        }
+
+        void Open_Door(Entity entity)
+        {
+            if (entity is Item)
+            {
+                Item item = (Item) entity;
+                if (item.type == ItemType.Door)
+                {
+                    if(this.diamonds > 0 && this.use_diamonds)
+                    {
+                        maze.RemoveEntity(entity.row, entity.column);
+                    }
+
+                }
+            }
         }
 
 
