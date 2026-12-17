@@ -15,6 +15,19 @@ namespace WinFormsApp4
         private Direction current_Direction;
         private IState state;
 
+        public Player(int row, int column)
+        {
+            this.row = row;
+            this.column = column;
+            this.energy_max = 100;
+            this.energy = 100;
+            this.diamonds = 0;
+            this.lives = 3;
+            this.use_diamonds = false;
+            this.current_Direction = Direction.NONE;
+            this.state = Normal_State.Instance;
+        }
+
         public int Energy { get => energy; set => energy = value; }
         public int Energy_max { get => energy_max; set => energy_max = value; }
         public int Diamonds { get => diamonds; set => diamonds = value; }
@@ -23,6 +36,19 @@ namespace WinFormsApp4
         public Direction Current_Direction { get => current_Direction; set => current_Direction = value; }
         public IState State { get => state; set => state = value; }
 
+
+
+
+
+
+
+
+
+
+        void heal()
+        {
+            this.energy = this.energy_max;
+        }
 
 
 
