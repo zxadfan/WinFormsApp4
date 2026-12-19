@@ -47,7 +47,7 @@ namespace WinFormsApp4
 
 
 
-
+        
 
 
 
@@ -61,6 +61,8 @@ namespace WinFormsApp4
         public void Move(int rowch, int colch)
         {
             Point move = GetVelocity(rowch,colch);
+
+            
 
             if (CheckMazeBounds(move))
             {
@@ -219,6 +221,8 @@ namespace WinFormsApp4
 
         }
 
+
+        //this didn't get used because there weren't any guidelines for use_diamonds
         void Open_Door(Entity entity)
         {
             if (entity is Item)

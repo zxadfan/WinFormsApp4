@@ -90,6 +90,14 @@ namespace WinFormsApp4
 
         public void RemoveEntity(int row, int column)
         {
+            foreach (Entity entity in Entities)
+            {
+                if(row == entity.row && column == entity.column)
+                {
+                    Entities.Remove(entity);
+                    break;
+                }
+            }
 
         }
 
