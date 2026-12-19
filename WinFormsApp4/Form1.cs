@@ -1,3 +1,5 @@
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+
 namespace WinFormsApp4
 {
     public partial class Form1 : Form
@@ -5,6 +7,8 @@ namespace WinFormsApp4
         private const int TileSize = 48;
 
         private readonly GameBoard board = new GameBoard();
+
+        private readonly Label status = new Label();
 
         private Maze maze = null;
 
@@ -27,6 +31,14 @@ namespace WinFormsApp4
 
 
 
+            status.SetBounds(12, 10, 300, 35);
+            status.ForeColor = Color.White;
+            status.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+
+
+
+
+
 
             board.SetBounds(12, 52, 8 * TileSize, 6 * TileSize);
             board.BackColor = Color.Beige;
@@ -37,6 +49,7 @@ namespace WinFormsApp4
             maze = new Maze();
 
             Controls.Add(board);
+            UpdateStatus();
 
         }
 
@@ -57,7 +70,53 @@ namespace WinFormsApp4
 
 
 
+        private void UpdateStatus()
+        {
+            status.Text = $"Lives: {maze.Player.Lives} | Diamonds : {maze.Player.Diamonds}";
+        }
 
+
+
+
+
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+
+            int rowch = 0; 
+            int colch = 0;
+
+            
+            switch (keyData)
+            {
+                case Keys.Up:
+                    rowch = -1;
+                    break;
+                case Keys.Down:
+                    rowch = 1;
+                    break;
+                case Keys.Left:
+                    colch = -1;
+                    break;
+                case Keys.Right:
+                    colch = 1;
+                    break;
+                default:
+                    return base.ProcessCmdKey(ref msg, keyData);
+            }
+
+
+            if(rowch != 0 || colch != 0)
+            {
+                maze.Player.Move(rowch, colch);
+            }
+
+            
+            UpdateStatus();
+            board.Invalidate();
+
+            return true;
+        }
 
 
 
@@ -80,6 +139,17 @@ namespace WinFormsApp4
         {
             maze.Draw(e.Graphics, TileSize);
         }
+
+
+
+        
+
+
+
+
+
+
+
 
     }
 }
